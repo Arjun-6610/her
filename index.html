@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For the one who makes my heart flutter 💖</title>
+    <!-- Romantic fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b3002d; /* Deep romantic red */
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.5);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts container */
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10px;
+            font-size: 24px;
+            animation: floatUp 6s linear forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main content panels */
+        .panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            padding: 3rem 2rem;
+            max-width: 700px;
+            width: 90%;
+            margin: 2rem auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.3) inset;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #b3002d;
+            text-shadow: 4px 4px 12px #ffb3b3;
+        }
+
+        p {
+            font-size: 1.3rem;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+            font-weight: 300;
+            color: #b3002d;
+        }
+
+        input {
+            padding: 1rem 2rem;
+            width: 80%;
+            max-width: 350px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(255, 80, 140, 0.3);
+            border: 2px solid transparent;
+            transition: 0.3s;
+            text-align: center;
+            color: #b3002d;
+        }
+
+        input::placeholder {
+            color: #d36b6b;
+            opacity: 0.7;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff4e8d;
+            box-shadow: 0 5px 30px #ff4e8d;
+            transform: scale(1.02);
+        }
+
+        button {
+            background: white;
+            color: #b3002d;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0.5rem 0.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 80, 140, 0.4);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid transparent;
+        }
+
+        button:hover {
+            background: #ffe6ef;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px #ff4e8d;
+            border-color: #ff4e8d;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Error message styling (gentle, visible) */
+        #error-message {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #b3002d;
+            font-weight: 400;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        #error-message.show {
+            opacity: 1;
+        }
+
+        #secondPage {
+            display: none;
+        }
+
+        /* typewriter effect container */
+        #romantic-message {
+            font-size: 1.4rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 40px;
+            margin: 2rem 0;
+            border: 2px dashed rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.3);
+            white-space: pre-wrap;
+            color: #b3002d;
+        }
+
+        #compliment-btn {
+            background: #b3002d;
+            color: white;
+            font-size: 1.2rem;
+            border: 2px solid white;
+            box-shadow: 0 5px 0 #7a001f;
+        }
+
+        #compliment-btn:hover {
+            background: #d44a6c;
+        }
+
+        .glow {
+            animation: glowPulse 2s infinite;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 10px #fff, 0 0 20px #ffb3b3; }
+            50% { text-shadow: 0 0 20px #fff, 0 0 40px #ff4e8d; }
+            100% { text-shadow: 0 0 10px #fff, 0 0 20px #ffb3b3; }
+        }
+
+        /* small reset link */
+        #reset-link {
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.7;
+            cursor: pointer;
+            text-decoration: underline;
+            display: inline-block;
+            color: #b3002d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts will be injected here -->
+    <div id="heart-container"></div>
+
+    <!-- FIRST PAGE (LOCK) -->
+    <div id="firstPage" class="panel">
+        <h1 class="glow">💕 hey beautiful 💕</h1>
+        <p>enter your full name to unlock a secret message<br> (only for the one who owns my heart)</p>
+        <input type="text" id="nameInput" placeholder="Enter your full name" autocomplete="off">
+        <br>
+        <button onclick="checkName()">
+            <span>✨ unlock the magic</span>
+        </button>
+        <!-- Gentle error message (hidden by default) -->
+        <div id="error-message">💔 This message isn't for you... but you're still lovely! 💔</div>
+        <div style="margin-top: 1.5rem; font-size: 1rem; opacity: 0.6; color: #b3002d;">💖 hint: it's you 💖</div>
+    </div>
+
+    <!-- SECOND PAGE (MESSAGE) -->
+    <div id="secondPage" class="panel">
+        <h1 class="glow">💗 you're stunning, beautiful 💗</h1>
+        
+        <!-- Romantic message with typewriter effect -->
+        <div id="romantic-message"></div>
+        
+        <!-- extra compliment generator -->
+        <button id="compliment-btn" onclick="showRandomCompliment()">
+            💬 another sweet thought
+        </button>
+        
+        <!-- Reset link to go back (just in case) -->
+        <div id="reset-link" onclick="resetPage()">← back to start</div>
+    </div>
+
+    <script>
+        // List of allowed names (case-insensitive)
+        const allowedNames = [
+            "sikshya m karki",
+            "sikshya karki",
+            "laangeyyy",
+            "rehan mansur"
+        ];
+
+        // Pre-written romantic message (will be displayed with typewriter)
+        const fullMessage = `Not everyone shines… but you? You glow differently. ✨
+
+Your smile can fix bad days.  
+Your presence changes the whole vibe.  
+
+You're not just beautiful outside —  
+your energy is rare and precious.  
+
+And honestly…  
+whoever gets to walk beside you in life  
+is the luckiest person alive. 💖  
+
+Stay the amazing person you are.  
+Always remember — you are deeply loved.`;
+
+        // Array of extra compliments
+        const compliments = [
+            "Your eyes twinkle like a thousand stars.",
+            "Your laugh is the sweetest melody I've ever heard.",
+            "You have a heart of pure gold.",
+            "Even on your worst day, you're still amazing.",
+            "Your kindness makes the world a better place.",
+            "You're the most captivating person I've ever met.",
+            "Your presence is a gift to everyone around you.",
+            "You're stronger than you think, and more beautiful than you know.",
+            "Every moment with you feels like a dream.",
+            "You're the reason I believe in magic."
+        ];
+
+        // Typewriter effect variables
+        let typewriterIndex = 0;
+        let messageContainer = document.getElementById('romantic-message');
+
+        // Get error message element
+        const errorMsg = document.getElementById('error-message');
+
+        function checkName() {
+            let name = document.getElementById("nameInput").value.toLowerCase().trim();
+            
+            // Check if name is in allowed list
+            if (allowedNames.includes(name)) {
+                // Hide any previous error message
+                errorMsg.classList.remove('show');
+                
+                // Switch pages
+                document.getElementById("firstPage").style.display = "none";
+                document.getElementById("secondPage").style.display = "block";
+                
+                // Start floating hearts (intensify)
+                startHearts();
+                
+                // Start typewriter effect
+                typewriterIndex = 0;
+                messageContainer.innerHTML = ''; // clear
+                typeWriter();
+            } else {
+                // Show the gentle error message
+                errorMsg.classList.add('show');
+                
+                // Optionally, shake the input a little
+                let input = document.getElementById("nameInput");
+                input.style.transform = 'scale(1.02)';
+                setTimeout(() => input.style.transform = '', 300);
+            }
+        }
+
+        // Typewriter effect
+        function typeWriter() {
+            if (typewriterIndex < fullMessage.length) {
+                // Use substring and replace newlines with <br> for display
+                let currentText = fullMessage.substring(0, typewriterIndex + 1);
+                // Convert newlines to <br> for HTML
+                messageContainer.innerHTML = currentText.replace(/\n/g, '<br>');
+                typewriterIndex++;
+                setTimeout(typeWriter, 50);
+            } else {
+                // add a little heart at the end
+                messageContainer.innerHTML = fullMessage.replace(/\n/g, '<br>') + ' ❤️';
+            }
+        }
+
+        // Show a random compliment in an alert (or you can display it inside the message area)
+        function showRandomCompliment() {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            alert("💌 " + compliments[randomIndex]);
+        }
+
+        // Reset to first page (for demo / if you want to re-enter)
+        function resetPage() {
+            document.getElementById("firstPage").style.display = "block";
+            document.getElementById("secondPage").style.display = "none";
+            document.getElementById("nameInput").value = "";
+            errorMsg.classList.remove('show'); // also hide error
+        }
+
+        // ========== FLOATING HEARTS (enhanced) ==========
+        let heartInterval;
+        const heartContainer = document.getElementById('heart-container');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Random heart emoji
+            const hearts = ['💖', '💗', '💓', '💕', '💘', '💝', '❤️', '🧡', '💛', '💚', '💙', '💜', '🤍'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Random size
+            const size = Math.floor(Math.random() * 30 + 20); // 20px to 50px
+            heart.style.fontSize = size + 'px';
+            
+            // Random starting horizontal position
+            heart.style.left = Math.random() * 100 + '%';
+            
+            // Random animation duration between 4s and 9s
+            const duration = Math.random() * 5 + 4;
+            heart.style.animation = `floatUp ${duration}s linear forwards`;
+            
+            // Random delay so they don't all start at once
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            heartContainer.appendChild(heart);
+            
+            // Remove heart after animation ends to avoid DOM clutter
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function startHearts() {
+            // Clear any existing interval
+            if (heartInterval) clearInterval(heartInterval);
+            
+            // Create hearts more frequently (every 200ms) for a lush feel
+            heartInterval = setInterval(createHeart, 200);
+            
+            // Also create a burst of hearts immediately
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Start background hearts even on first page (less frequent)
+        let backgroundHearts = setInterval(createHeart, 600);
+
+        // Add a few hearts on load
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+        });
+
+    </script>
+</body>
+</html>
